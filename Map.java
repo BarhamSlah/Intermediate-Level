@@ -153,13 +153,12 @@ Map provides direct key-based lookup, which is often more convenient.
 - ConcurrentHashMap supports concurrent access.
 - Hashtable is an older implementation.
 
+SUMMARIZE OF MAP : 
+* REMOVE(KEY) → REMOVES AN ENTRY USING ITS KEY.
+* NORMAL APPLICATION → HASHMAP.
+* NEED SORTED KEYS → TREEMAP.
+* NEED INSERTION ORDER → LINKEDHASHMAP.
+* MULTIPLE THREADS SHARING A MAP → CONCURRENTHASHMAP.
+* HASHTABLE → OLDER SYNCHRONIZED CLASS; RARELY NEEDED IN MODERN JAVA.
 
- - remove(key) → Removes an entry using its key.
-- Normal application → HashMap.
-- Need sorted keys → TreeMap.
-- Need insertion order → LinkedHashMap.
-- Multiple threads sharing a map → ConcurrentHashMap.
-- Hashtable → Older synchronized class; rarely needed in modern Java.   
-
-    
-**Most important idea:** Use List when you need a collection of elements. Use Map when you need to find values using unique keys.
+**MOST IMPORTANT IDEA:** USE LIST WHEN YOU NEED A COLLECTION OF ELEMENTS. USE MAP WHEN YOU NEED TO FIND VALUES USING UNIQUE KEYS.
