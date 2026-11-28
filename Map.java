@@ -127,6 +127,18 @@ For example, your existing `ArrayList<Account>` is perfectly fine for storing ac
 - `getOrDefault(key, defaultValue)` → Returns a default value if the key does not exist.
 - `putIfAbsent(key, value)` → Adds a value only if the key is absent.
 
+   ```
+students.getOrDefault("Navin", 3);
+```
+- If the key "Navin" exists → returns its value.
+- If the key "Navin" doesn't exist → returns 3.
+- 
+  ```
+  students.putIfAbsent("Navin", 4);
+  ```
+  - If the key "Navin" doesn't exist → adds "Navin" = 4.
+  - If the key "Navin" already exists with a non-null value → does nothing. 
+
 ## 8. Common Mistakes
 
 1. Thinking Map allows duplicate keys. It does not.
