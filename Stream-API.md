@@ -1,189 +1,357 @@
-# Java Stream API — Beginner-Friendly Notes
+# Java Stream API — Intermediate Notes
 
-**Your level:** Beginner → Intermediate  
-**Goal:** Understand the basic idea before learning advanced Stream methods.
+**Level:** Beginner → Intermediate  
+**Recommended Java version:** Java 17+  
+**Purpose:** Learn how to process collection data using clear, chained operations.
 
-You do not need to memorize many methods. Start with the simple ideas in this file.
+> **Main idea:** A Stream lets you describe what should happen to data, rather than writing every loop step yourself. It is a processing pipeline, not a collection or a place to store data.
 
-## 1. Why do we need Streams?
+## 1. What is the Stream API?
 
-Imagine you have a list of numbers:
+The **Stream API** (`java.util.stream`) was introduced in Java 8. It helps process data from sources such as:
 
-```java
-List<Integer> numbers = List.of(5, 10, 15, 20);
-```
+- `List` and `Set`
+- Arrays
+- Files and other data sources
 
-You want to get only numbers greater than 10.
+You can use streams to filter, transform, sort, count, search, and combine data.
 
-You can use a normal loop. Java Streams give you another way to do this.
+A stream does **not** store the elements. It processes elements from a source and normally leaves the original collection unchanged.
 
-**A Stream helps you work with items in a collection.**
+**Important:** A Java Stream is not the same thing as an I/O stream such as `InputStream` or `OutputStream`.
 
-A Stream does not store the items. The original list is still your list.
+## 2. The Stream pipeline
 
-## 2. Start a Stream with `stream()`
-
-```java
-numbers.stream()
-```
-
-Read it as:
-
-"Start working with the items in the numbers list."
-
-This does not give you a new list yet. It starts a Stream process.
-
-## 3. Choose items with `filter()`
-
-```java
-numbers.stream()
-       .filter(number -> number > 10)
-       .toList();
-```
-
-**Result:**
+A pipeline has three main parts:
 
 ```text
-[15, 20]
+Source → Intermediate operations → Terminal operation
+ List       filter → map → sorted       toList
 ```
-
-Understand it one part at a time:
-
-- `filter()` means: keep only the items that pass a condition.
-- `number` represents one item from the list.
-- `number > 10` is the condition.
-- If the condition is true, the item stays.
-- If the condition is false, the item is ignored.
-
-So, 5 and 10 are ignored. 15 and 20 stay.
-
-## 4. What does `->` mean?
-
-This symbol is used in a **lambda expression**.
-
-For now, understand it like this:
-
-```java
-number -> number > 10
-```
-
-Read it as:
-
-"For each number, check if it is greater than 10."
-
-- `number` is just a name we choose for the current item.
-- You could call it `n` instead.
-- The part after `->` says what to check or do.
-
-You do not need to study lambda expressions deeply yet.
-
-## 5. Get the result with `toList()`
-
-```java
-List<Integer> result = numbers.stream()
-        .filter(number -> number > 10)
-        .toList();
-```
-
-- `stream()` starts working with the list.
-- `filter()` chooses the numbers we want.
-- `toList()` gives us the matching numbers in a new list.
-
-Now `result` contains `[15, 20]`.
-
-## 6. Learn `map()` after you understand filter
-
-`map()` is different from `filter()`.
-
-- `filter()` chooses which items stay.
-- `map()` changes each item into something else.
 
 Example:
 
 ```java
-List<Integer> numbers = List.of(1, 2, 3);
+List<Integer> numbers = List.of(5, 10, 15, 20);
 
-List<Integer> doubled = numbers.stream()
-        .map(number -> number * 2)
+List<Integer> result = numbers.stream()
+        .filter(n -> n > 10)
+        .map(n -> n * 2)
         .toList();
 ```
 
-**Result:**
+**Result:** `[30, 40]`
 
-```text
-[2, 4, 6]
-```
+Read it in order:
 
-Each number is multiplied by 2.
+1. `stream()` starts a stream from the list.
+2. `filter()` keeps numbers greater than 10.
+3. `map()` doubles each remaining number.
+4. `toList()` collects the final elements into a list.
 
-Remember:
-- `filter()` = choose items.
-- `map()` = change items.
+## 3. Intermediate operations vs terminal operations
 
-## 7. Two more useful methods
+This is one of the most important Stream API differences.
 
-### `count()`
-
-Counts how many items pass through the Stream.
-
-```java
-long total = numbers.stream()
-        .filter(number -> number > 10)
-        .count();
-```
-
-For our first list, the result is `2`.
-
-### `forEach()`
-
-Does something with each item. For example, print each number:
-
-```java
-numbers.stream()
-       .forEach(number -> System.out.println(number));
-```
-
-It prints every number. It does not create a new list.
-
-## 8. The basic Stream pattern
-
-Remember this simple pattern:
-
-```java
-collection.stream()
-          .someOperation()
-          .toList();
-```
-
-For example:
-
-```java
-numbers.stream()
-       .filter(number -> number > 10)
-       .toList();
-```
-
-You start with a collection, process its items, and get a result.
-
-## 9. Important rules
-
-1. A Stream processes items; it does not store them.
-2. A Stream usually does not change the original collection.
-3. You cannot use the same Stream again after a terminal operation such as `toList()` or `count()`.
-4. Streams are not always faster than normal loops.
-5. You can still use normal loops. Streams are another tool, not a replacement for every loop.
-
-## 10. What should you learn at your level?
-
-| Learn first | Learn later |
+| Intermediate operations | Terminal operations |
 |---|---|
-| `stream()` | `sorted()` |
-| `filter()` | `findFirst()` |
-| `toList()` | `anyMatch()` |
-| `map()` | `Optional` |
-| `count()` | `reduce()` |
-| `forEach()` | `Collectors` and parallel streams |
+| Return another Stream | Produce a final result or action |
+| Can be chained | End the pipeline |
+| Usually describe processing steps | Trigger the processing |
+| Examples: `filter`, `map`, `sorted` | Examples: `toList`, `count`, `reduce`, `forEach` |
 
-**My recommendation:** Understand `stream()`, `filter()`, and `toList()` first. Then learn `map()`. Do not rush into advanced methods.
+### Intermediate operations
 
-**One sentence to remember:** A Stream lets you process the items in a collection in a clear sequence.
+They prepare or transform the data. They do not finish the pipeline.
+
+Common methods:
+
+| Method | Meaning |
+|---|---|
+| `filter()` | Keep elements that pass a condition |
+| `map()` | Transform each element |
+| `flatMap()` | Turn each element into a stream and flatten the results |
+| `distinct()` | Remove duplicate elements |
+| `sorted()` | Sort elements |
+| `limit(n)` | Keep at most the first n elements |
+| `skip(n)` | Skip the first n elements |
+
+### Terminal operations
+
+They finish the pipeline and produce a result or perform an action.
+
+| Method | Meaning |
+|---|---|
+| `toList()` | Collect elements into a list |
+| `collect()` | Collect elements using a collector |
+| `forEach()` | Perform an action for each element |
+| `count()` | Count elements |
+| `reduce()` | Combine elements into one result |
+| `min()` / `max()` | Find the smallest or largest element |
+| `findFirst()` / `findAny()` | Find an element |
+| `anyMatch()` / `allMatch()` / `noneMatch()` | Test conditions |
+
+## 4. Lazy evaluation — when does a Stream run?
+
+Intermediate operations are **lazy**. This means Java does not process the elements just because you wrote `filter()` or `map()`.
+
+Processing starts when a terminal operation is called.
+
+```java
+Stream<Integer> stream = numbers.stream()
+        .filter(n -> n > 10)
+        .map(n -> n * 2);
+
+// Nothing has been processed yet.
+
+List<Integer> result = stream.toList(); // Processing happens here
+```
+
+**Remember:** The terminal operation triggers the pipeline.
+
+This can make streams efficient because Java can combine pipeline steps instead of creating a separate collection after every operation.
+
+## 5. Stateless and stateful operations
+
+Some intermediate operations can process an element without needing information about other elements. Others need to consider the wider stream.
+
+| Type | Meaning | Examples |
+|---|---|---|
+| Stateless | An element can generally be processed independently | `filter()`, `map()` |
+| Stateful | Processing may need information about other elements or the whole stream | `sorted()`, `distinct()` |
+
+For example, `sorted()` needs to consider the elements to determine their order.
+
+You do not need to memorize implementation details. Just understand that stateful operations can require more work and memory, especially with large or parallel streams.
+
+## 6. Important methods with examples
+
+### A. `filter()` — select elements
+
+Use it when you want to keep only elements that satisfy a condition.
+
+```java
+List<Integer> evenNumbers = numbers.stream()
+        .filter(n -> n % 2 == 0)
+        .toList();
+```
+
+Result: `[10, 20]`
+
+### B. `map()` — transform elements
+
+Use it when you want to convert each element into another value.
+
+```java
+List<Integer> squares = numbers.stream()
+        .map(n -> n * n)
+        .toList();
+```
+
+Result: `[25, 100, 225, 400]`
+
+### C. `reduce()` — combine elements into one result
+
+Use it when you want to combine all elements into one value, such as a sum or product.
+
+```java
+int total = numbers.stream()
+        .reduce(0, (a, b) -> a + b);
+```
+
+Result: `50`
+
+Understand the two arguments:
+
+- `0` is the starting value (identity).
+- `(a, b) -> a + b` combines the current result with the next element.
+
+For simple numeric totals, `mapToInt(...).sum()` or `mapToDouble(...).sum()` is often clearer than `reduce()`.
+
+### D. `sorted()` — sort elements
+
+```java
+List<Integer> sortedNumbers = numbers.stream()
+        .sorted()
+        .toList();
+```
+
+For objects, provide a comparator when Java cannot determine the order:
+
+```java
+accounts.stream()
+        .sorted(Comparator.comparing(Account::getName))
+        .toList();
+```
+
+This example assumes `Account` has a `getName()` method. The `::` syntax is a method reference.
+
+### E. `distinct()` — remove duplicates
+
+```java
+List<Integer> uniqueNumbers = numbersWithDuplicates.stream()
+        .distinct()
+        .toList();
+```
+
+For objects, duplicates are determined using `equals()` and `hashCode()`, not simply by comparing visible field values.
+
+### F. `limit()` and `skip()`
+
+```java
+List<Integer> firstTwo = numbers.stream()
+        .limit(2)
+        .toList();
+
+List<Integer> afterFirstTwo = numbers.stream()
+        .skip(2)
+        .toList();
+```
+
+- `limit(2)`: take at most two elements.
+- `skip(2)`: ignore the first two elements.
+
+These are useful for simple pagination-like processing, although database pagination should normally happen in the database for large datasets.
+
+## 7. `min()`, `max()`, and Optional
+
+`min()` and `max()` return an `Optional`, because the stream might be empty.
+
+```java
+Optional<Integer> smallest = numbers.stream()
+        .min(Integer::compareTo);
+
+Optional<Integer> largest = numbers.stream()
+        .max(Integer::compareTo);
+```
+
+Why `Optional`?
+
+If the stream is empty, there is no smallest or largest element. Java uses `Optional` to represent that a result may be absent.
+
+A safe way to read the result:
+
+```java
+smallest.ifPresent(System.out::println);
+```
+
+You can also use `orElse()` when a suitable default value makes sense:
+
+```java
+int smallestNumber = smallest.orElse(0);
+```
+
+**Important:** Do not call `get()` without checking that a value exists. Prefer `ifPresent()`, `orElse()`, or another suitable Optional method.
+
+## 8. Primitive streams
+
+A normal `Stream<T>` works with object references, such as `Stream<Integer>`.
+
+For primitive numeric processing, Java provides:
+
+- `IntStream`
+- `LongStream`
+- `DoubleStream`
+
+Example:
+
+```java
+int total = numbers.stream()
+        .mapToInt(Integer::intValue)
+        .sum();
+```
+
+This converts the values into an `IntStream` and calculates the total.
+
+Primitive streams provide numeric operations such as `sum()`, `average()`, `min()`, and `max()`. They can also avoid some boxing and unboxing overhead.
+
+## 9. Practical example — Bank Account project
+
+Imagine your project has:
+
+```java
+List<Account> accounts;
+```
+
+You want to display the names of accounts whose balance is greater than 1,000.
+
+Assume `Account` has `getBalance()` and `getName()` methods, and its balance is a `BigDecimal`.
+
+```java
+List<String> accountNames = accounts.stream()
+        .filter(account -> account.getBalance()
+                .compareTo(new BigDecimal("1000")) > 0)
+        .map(Account::getName)
+        .toList();
+```
+
+What happens?
+
+1. `accounts.stream()`: starts processing accounts.
+2. `filter()`: keeps accounts with a balance greater than 1,000.
+3. `map()`: changes each Account into its name.
+4. `toList()`: returns the names in a new list.
+
+Other realistic uses:
+
+- Count active accounts.
+- Find the account with the highest balance.
+- Display accounts sorted by name.
+- Calculate the total balance.
+- Find accounts that match a search condition.
+
+**When not to use a Stream:** If the logic is complex, needs many side effects, or is easier to understand with a normal loop, use a loop. Streams are a tool—not a replacement for every loop.
+
+## 10. Important rules and common mistakes
+
+1. **A Stream is not a collection.** It does not store elements.
+2. **The source is normally not modified.** Operations produce a processing result; they do not automatically update the original list.
+3. **A Stream can be consumed only once.** After a terminal operation, create a new Stream from the source if you need another pipeline.
+4. **Intermediate operations are lazy.** A terminal operation is needed to trigger processing.
+5. **Do not confuse `filter()` and `map()`.** Filter selects; map transforms.
+6. **Do not use side effects unnecessarily.** Avoid changing external variables or modifying shared objects inside stream operations.
+7. **Do not assume streams are faster than loops.** Measure performance when it matters.
+8. **Do not assume `toList()` returns a modifiable list.** The list returned by Stream's `toList()` is unmodifiable. Use a suitable collector or a new `ArrayList` if you need to modify the result.
+
+## 11. Sequential vs parallel streams
+
+A normal stream runs sequentially:
+
+```java
+accounts.stream()
+```
+
+A parallel stream can process work using multiple threads:
+
+```java
+accounts.parallelStream()
+```
+
+Parallel streams may help with large, CPU-heavy tasks that can be safely split. They are not automatically faster.
+
+For now, understand what they are, but prefer normal streams. Parallel processing introduces concerns such as thread-safety, ordering, and overhead.
+
+## 12. What should you learn now?
+
+| Priority | Topics |
+|---|---|
+| 🔴 MUST KNOW | Pipeline, source, intermediate vs terminal operations, laziness, one-use rule, `filter()`, `map()`, `toList()`, `count()`, `forEach()` |
+| 🟡 SHOULD KNOW | `sorted()`, `distinct()`, `limit()`, `skip()`, `reduce()`, `min()`, `max()`, `Optional`, primitive streams |
+| 🟢 LATER | Advanced collectors, complex `flatMap()` use cases, custom collectors, parallel-stream performance details |
+
+## 13. What should you remember?
+
+1. A Stream is a pipeline for processing data, not a data structure.
+2. Intermediate operations return another Stream; terminal operations finish the pipeline.
+3. Intermediate operations are lazy. Processing starts at the terminal operation.
+4. `filter()` selects elements; `map()` transforms them; `reduce()` combines them.
+5. A Stream cannot be reused after a terminal operation.
+6. Streams do not automatically make code faster or replace every loop.
+
+**One sentence:** The Stream API lets you process data through a readable pipeline of operations.
+
+---
+
+**Video lesson:** [#98 Stream API in Java — Telusko](https://www.youtube.com/watch?v=ak3BxYzSqsQ)
+
+**Further reading:** [Java Stream package documentation](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/package-summary.html) · [Stream interface](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html) · [Optional documentation](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html)
