@@ -7,49 +7,59 @@ Both are used to **sort objects**. Java needs a rule to know which object should
 We have three students. We will sort the same list by **age** and then by **name**.
 
 ```java
+
 import java.util.*;
 
 class Student implements Comparable<Student> {
-    private final String name;
-    private final int age;
 
-    Student(String name, int age) {
+    String name;
+    double mark;
+
+    public Student(String name, double mark) {
         this.name = name;
-        this.age = age;
+        this.mark = mark;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public int getAge() {
-        return age;
-    }
-
-    // Comparable: the default sorting rule is age (ascending).
+    // Comparable: Default sorting by mark
     @Override
     public int compareTo(Student other) {
-        return Integer.compare(this.age, other.age);
+        return Double.compare(this.mark, other.mark);
+    }
+
+    @Override
+    public String toString() {
+        return name + " - " + mark;
     }
 }
 
 public class Main {
+
     public static void main(String[] args) {
+
+        // Create a list of students
         List<Student> students = new ArrayList<>();
 
-        students.add(new Student("Ahmed", 22));
-        students.add(new Student("Barham", 18));
-        students.add(new Student("Ali", 20));
+        students.add(new Student("Barham", 90));
+        students.add(new Student("Ahmed", 75));
+        students.add(new Student("Aland", 85));
 
-        // Comparable: sort using the rule defined inside Student.
+        // 1. Comparable
         Collections.sort(students);
-        students.forEach(s -> System.out.println(s.getName() + " - " + s.getAge()));
 
-        // Comparator: use a different rule from outside Student.
-        students.sort(Comparator.comparing(Student::getName));
-        students.forEach(s -> System.out.println(s.getName() + " - " + s.getAge()));
+        System.out.println("Comparable (by mark):");
+        students.forEach(System.out::println);
+
+        // 2. Comparator: Custom sorting by name
+        Comparator<Student> byName =
+            (s1, s2) -> s1.name.compareTo(s2.name);
+
+        students.sort(byName);
+
+        System.out.println("\nComparator (by name):");
+        students.forEach(System.out::println);
     }
 }
+
 ```
 
 **Expected order:**
