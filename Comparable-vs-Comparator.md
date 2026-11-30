@@ -68,6 +68,8 @@ public class Main {
 | Uses `compareTo(other)` | Uses `compare(first, second)` |
 | Usually one default order | Can create many sorting rules |
 
+** When we say inside or outside the class, we mean the class whose objects you want to sort.
+
 - **Comparable:** “How should this object normally be sorted?”
 - **Comparator:** “How do I want to sort these objects this time?”
 
@@ -135,3 +137,49 @@ students.sort(
 - 🔴 **MUST KNOW:** Comparable, Comparator, `compareTo()`, `compare()`, and the meaning of comparison results.
 - 🟡 **SHOULD KNOW:** `comparing()`, `comparingInt()`, `reversed()`, and `thenComparing()`.
 - 🟢 **LATER:** Complex custom comparison logic.
+
+## Summarize 
+
+- If you want to sort data in different ways, for example, sometimes by Balance, sometimes by Account Number, and sometimes by Name → use **Comparator**. ✅
+- If you want only one sorting rule → you can use **Comparable**, if that sorting rule represents the class's natural (default) ordering.
+
+**Important:** Even if you only need to sort once, you can still use `Comparator`.
+
+### **1. What do we mean by different sorting ways?**
+
+We don't mean sorting data in different projects.
+
+We mean having **multiple sorting options in the same project and on the same List**.
+
+For example, in your Bank Account project:
+
+**Account List**
+
+The same accounts, but three different sorting options:
+
+**1. Sort by Account Number**
+
+1001 → 1002 → 1003
+
+**2. Sort by Balance**
+
+$100 → $500 → $1,000
+
+**3. Sort by Account Holder Name**
+
+Ahmed → Ali → Barham
+
+In all these cases, we have the same accounts, but we change the sorting rule.
+
+That's why we use `Comparator`:
+
+```
+// Sort by account holder name
+accounts.sort(Comparator.comparing(Account::getName));
+
+// Sort by balance
+accounts.sort(Comparator.comparing(Account::getBalance));
+
+// Sort by account number
+accounts.sort(Comparator.comparingInt(Account::getAccountNumber));
+```
