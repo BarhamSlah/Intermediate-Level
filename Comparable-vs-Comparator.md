@@ -193,8 +193,9 @@ accounts.sort(Comparator.comparing(Account::getBalance));
 // Sort by account number
 accounts.sort(Comparator.comparingInt(Account::getAccountNumber));
 ```
-
+```
 	                       Comparable	                        Comparator
 Method definition	compareTo(Student other)	    compare(Student s1, Student s2)
-Method calling	    student1.compareTo(student2)  	comparator.compare(student1, student2)
+Method calling	      student1.compareTo(student2)  	comparator.compare(student1, student2)
 Arguments	                   1	                                 2
+```
