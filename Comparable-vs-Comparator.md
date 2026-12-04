@@ -27,6 +27,8 @@ class Student implements Comparable<Student> {
     @Override
     public int compareTo(Student other) {
         return Integer.compare(this.age, other.age);
+// compareTo(Student other) :  Receives another Student object to compare with
+// Integer.compare() : Compares the two ages and returns a result.
     }
 }
 
