@@ -41,8 +41,9 @@ public class Main {
         students.add(new Student("Balen", 18));
         students.add(new Student("Ahmed", 20));
 
-        // Java uses compareTo() to sort the students
+   
         Collections.sort(students);
+`Collections.sort()`  i will sort the data but how based on this `compareTo()`
 
         for (Student s : students) {
             System.out.println(s.name + " - " + s.age);
@@ -97,6 +98,7 @@ public class Main {
 
         // Java uses compare() to sort the students
         students.sort(byAge);
+
 
         for (Student s : students) {
             System.out.println(s.name + " - " + s.age);
