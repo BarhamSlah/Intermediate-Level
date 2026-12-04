@@ -142,3 +142,28 @@ The result does not have to be exactly -1, 0, or 1. Any negative or positive int
 - You can use Comparator even if you only need to sort once.
 
 **Important:** These are two separate examples. Do not put both implementations into the same `Student` class just to learn the difference.
+
+```
+
+THE MAIN DIFFERENCE IN THE SYNTAX : 
+
+1. Comparable
+// Inside Student class
+public int compareTo(Student other) {
+    return Integer.compare(this.age, other.age);
+}
+
+// Sorting
+students.sort(null);
+
+
+2. Comparator
+// Sorting directly
+students.sort(Comparator.comparingInt(student -> student.age));
+
+
+Remember the difference
+- Comparable: compareTo() inside the class + sort(null).
+- Comparator: Comparator.comparingInt() directly inside sort().
+
+```
