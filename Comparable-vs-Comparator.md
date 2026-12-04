@@ -4,15 +4,16 @@ Both are used to compare objects and sort them.
 
 The main difference:
 
-- **Comparable:** The class defines its own default sorting order.
-- **Comparator:** We create a separate sorting rule when we want a custom order.
+- **Comparable:** The class defines its own natural sorting order.
+- **Comparator:** We define a separate sorting rule when we want a custom order.
 
 ## 1. Comparable — Sort students by age
 
 Here, `Student` implements `Comparable<Student>` and defines `compareTo()` inside the class.
 
 ```java
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 class Student implements Comparable<Student> {
 
@@ -27,8 +28,6 @@ class Student implements Comparable<Student> {
     @Override
     public int compareTo(Student other) {
         return Integer.compare(this.age, other.age);
-// compareTo(Student other) :  Receives another Student object to compare with
-// Integer.compare() : Compares the two ages and returns a result.
     }
 }
 
@@ -41,9 +40,7 @@ public class Main {
         students.add(new Student("Balen", 18));
         students.add(new Student("Ahmed", 20));
 
-   
-        Collections.sort(students);
-`Collections.sort()`  i will sort the data but how based on this `compareTo()`
+        students.sort(null); // Uses compareTo() from Student
 
         for (Student s : students) {
             System.out.println(s.name + " - " + s.age);
@@ -59,14 +56,16 @@ Barham - 19
 Ahmed - 20
 ```
 
-**Remember:** `Collections.sort(students)` uses the `compareTo()` method defined inside `Student`.
+**Remember:** `students.sort(null)` uses the natural order defined by `compareTo()`. You can also write `Collections.sort(students)` for the same result.
 
 ## 2. Comparator — Sort students by age
 
-Here, `Student` does NOT implement `Comparator`. We create a separate Comparator sorting rule.
+Here, `Student` does NOT implement `Comparator`. We create the sorting rule separately using the modern `Comparator.comparingInt()` method.
 
 ```java
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 class Student {
 
@@ -88,17 +87,7 @@ public class Main {
         students.add(new Student("Balen", 18));
         students.add(new Student("Ahmed", 20));
 
-        // Create a Comparator: compare two students by age
-        Comparator<Student> byAge = new Comparator<Student>() {
-            @Override
-            public int compare(Student s1, Student s2) {
-                return Integer.compare(s1.age, s2.age);
-            }
-        };
-
-        // Java uses compare() to sort the students
-        students.sort(byAge);
-
+        students.sort(Comparator.comparingInt(s -> s.age));
 
         for (Student s : students) {
             System.out.println(s.name + " - " + s.age);
@@ -114,7 +103,7 @@ Barham - 19
 Ahmed - 20
 ```
 
-**Remember:** `students.sort(byAge)` uses the `compare()` method inside the separate Comparator.
+**Remember:** `Comparator.comparingInt(s -> s.age)` creates a sorting rule based on each student's age.
 
 ## 3. Main difference
 
@@ -123,8 +112,8 @@ Ahmed - 20
 | Where is it implemented? | Inside the class being sorted | Separately from the class being sorted |
 | Method | `compareTo(Student other)` | `compare(Student s1, Student s2)` |
 | Number of arguments | 1 | 2 |
-| Sorting call | `Collections.sort(students)` | `students.sort(byAge)` |
-| Purpose | Default/natural sorting order | Custom sorting rules |
+| Sorting call | `students.sort(null)` or `Collections.sort(students)` | `students.sort(Comparator.comparingInt(s -> s.age))` |
+| Purpose | Natural/default sorting order | Custom sorting rules |
 
 ## 4. What do comparison results mean?
 
@@ -140,14 +129,14 @@ The result does not have to be exactly -1, 0, or 1. Any negative or positive int
 
 ## 5. When should you use them?
 
-- Use **Comparable** when your class has one clear default sorting order.
+- Use **Comparable** when your class has one clear natural sorting order.
 - Use **Comparator** when you want different sorting options, such as sorting students by age, name, or mark.
 - In a Bank Account project, Comparator can sort accounts by balance, account number, or account holder name.
 
 ## 6. Remember
 
-- **Comparable:** The object has its own default sorting rule.
-- **Comparator:** An external rule compares two objects.
+- **Comparable:** The object has its own natural sorting rule.
+- **Comparator:** A separate rule compares objects.
 - `compareTo()` belongs to Comparable.
 - `compare()` belongs to Comparator.
 - You can use Comparator even if you only need to sort once.
